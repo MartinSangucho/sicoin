@@ -1,1 +1,48 @@
-<p>perfil works!</p>
+<div class="perfil-container">
+
+  <div class="perfil-card">
+
+    <div class="perfil-foto">
+      <img src="assets/img/user.jpg" class="foto-usuario">
+      <p>{{ form.nombre }}</p>
+    </div>
+
+    <div class="perfil-formulario">
+
+      <div class="campo">
+        <label>Nombres</label>
+        <input type="text" [(ngModel)]="form.nombre" [disabled]="!editando">
+      </div>
+
+      <div class="campo">
+        <label>Teléfono</label>
+        <input type="text" [(ngModel)]="form.telefono" [disabled]="!editando">
+      </div>
+
+      <div class="campo">
+        <label>Correo</label>
+        <input type="email" [(ngModel)]="form.email" [disabled]="!editando">
+      </div>
+
+      <div class="campo">
+        <label>Dirección</label>
+        <input type="text" [(ngModel)]="form.direccion" [disabled]="!editando">
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="contenedor-boton">
+
+    <button (click)="editar()" class="btn-editar">
+      {{ editando ? 'Editando...' : 'Editar' }}
+    </button>
+
+    <button *ngIf="editando" (click)="guardar()" class="btn-guardar">
+      Guardar
+    </button>
+
+  </div>
+
+</div>
